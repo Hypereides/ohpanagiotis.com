@@ -40,8 +40,14 @@ python3 tools/render_images.py
 
 ## Deploying
 
-The site is hosted on Cloudflare Pages by direct upload: upload the contents of `dist/` as a new
-production deployment. `dist/_headers` sets the HTTP security headers.
+The site is hosted on Cloudflare Pages, connected to this repository:
+
+- every push to `main` is deployed to ohpanagiotis.com
+- every other branch gets its own preview at `<branch>.ohpanagiotis-com.pages.dev`
+
+Before publishing, the build runs `python3 tools/csp_hashes.py --check`, so a page with a stale CSP hash
+fails the build instead of going live. Cloudflare serves `dist/` as is; `dist/_headers` sets the HTTP
+security headers.
 
 ## License
 
