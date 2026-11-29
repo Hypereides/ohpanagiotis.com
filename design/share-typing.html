@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Plus&display=block">
+<style>
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 80px;
+    background: #151514;
+    color: #deddd7;
+    font-family: "Gentium Plus", Georgia, serif;
+  }
+  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; }
+  h1 { margin: 0; font-size: 60px; font-weight: 400; line-height: 1; }
+  .url { color: #8d8c85; font-size: 26px; }
+  .card { border: 1px solid #32322e; border-radius: 18px; background: #1a1a18; overflow: hidden; }
+  .bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 84px; padding: 0 30px; }
+  .timer { display: flex; align-items: center; gap: 14px; }
+  .timer b { font: 650 34px/1 'JetBrainsMono Nerd Font Mono', 'JetBrains Mono', monospace; letter-spacing: -.06em; }
+  .timer span { color: #b6b5af; font-size: 15px; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
+  .hourglass { position: absolute; left: 48%; top: 50%; transform: translate(-50%, -50%); width: 40px; height: 55px; color: #77746a; }
+  .sand { fill: #aca38d; }
+  .modes { display: flex; gap: 4px; padding: 5px; border: 1px solid #32322e; border-radius: 12px; background: #171715; }
+  .mode { min-width: 78px; padding: 9px 14px; border-radius: 8px; color: #b6b5af; font: 650 18px/1 'JetBrainsMono Nerd Font Mono', monospace; text-align: center; }
+  .mode.on { background: #deddd7; color: #151514; }
+  .track { height: 3px; background: #32322e; }
+  .fill { width: 60%; height: 100%; background: #deddd7; }
+  .arena { padding: 34px 34px 40px; background: #171715; font: 500 38px/1.65 'JetBrainsMono Nerd Font Mono', monospace; letter-spacing: -.04em; color: #96958c; word-spacing: .2em; }
+  .done { color: #deddd7; }
+  .active { color: #cecdc6; background: #302f2a; border-radius: 6px; }
+  .caret { display: inline-block; width: 3px; height: 1em; margin: 0 1px; vertical-align: -.14em; background: #deddd7; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>How fast can you type?</h1>
+    <div class="url">ohpanagiotis.com/typing</div>
+  </header>
+  <div class="card">
+    <div class="bar">
+      <div class="timer"><b>0:09</b><span>Time left</span></div>
+      <svg class="hourglass" viewBox="0 0 16 22" shape-rendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d="M1 0h14v2H1z M1 20h14v2H1z M2 2h1v4h1v1h1v1h1v1h1v1h1v2H7v1H6v1H5v1H4v1H3v4H2v-5h1v-1h1v-1h1v-1h1v-2H5V9H4V8H3V7H2z"/>
+        <path fill="currentColor" transform="translate(16 0) scale(-1 1)" d="M2 2h1v4h1v1h1v1h1v1h1v1h1v2H7v1H6v1H5v1H4v1H3v4H2v-5h1v-1h1v-1h1v-1h1v-2H5V9H4V8H3V7H2z"/>
+        <svg x="3" y="4" width="10" height="6" viewBox="0 0 10 6"><path class="sand" style="clip-path: inset(40% 0 0)" d="M0 0h10v2H9v1H8v1H7v1H6v1H4V5H3V4H2V3H1V2H0z"/></svg>
+        <path class="sand" opacity=".65" d="M7 11h1v1H7z M8 14h1v1H8z M7 17h1v1H7z"/>
+        <svg x="3" y="14" width="10" height="6" viewBox="0 0 10 6"><path class="sand" style="clip-path: inset(60% 0 0)" d="M4 0h2v1h1v1h1v1h1v1h1v2H0V4h1V3h1V2h1V1h1z"/></svg>
+      </svg>
+      <div class="modes"><div class="mode on">15 s</div><div class="mode">30 s</div></div>
+    </div>
+    <div class="track"><div class="fill"></div></div>
+    <div class="arena"><span class="done">light travels through space at the</span> <span class="active"><span class="done">sa</span><span class="caret"></span>me</span> speed in every frame so time must give a little when you move fast enough to notice</div>
+  </div>
+</body>
+</html>

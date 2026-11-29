@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KrKzx0x+3bmCdLIKSqrSUY8pmHgK36A47lMKwtdFOLQ='; style-src 'sha256-KMt/DPLyTUymsq2I27AO5Vfa/da70lxdHd8cXoQ0tTw=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151514">
+  <meta name="description" content="Sometimes an engineer, most of the time a science enthusiast.">
+  <title>Panagiotis Polymeros</title>
+  <link rel="canonical" href="https://ohpanagiotis.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Panagiotis Polymeros">
+  <meta property="og:url" content="https://ohpanagiotis.com/">
+  <meta property="og:title" content="Panagiotis Polymeros">
+  <meta property="og:description" content="Sometimes an engineer, most of the time a science enthusiast.">
+  <meta property="og:image" content="https://ohpanagiotis.com/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Panagiotis Polymeros: sometimes an engineer, most of the time a science enthusiast.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gentium+Plus&display=swap">
+  <style>
+    :root {
+      color-scheme: dark;
+      background: #151514;
+      color: #deddd7;
+      font-family: "Gentium Plus", Gentium, Georgia, serif;
+    }
+    body { margin: 0; }
+    main {
+      box-sizing: border-box;
+      max-inline-size: 54rem;
+      margin-inline: auto;
+      padding: clamp(4rem, 14vh, 9rem) clamp(1.75rem, 5vw, 4rem) 3rem;
+      font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+      line-height: 1.4;
+    }
+    p { margin: 0; max-width: 48ch; }
+    .portrait { display: block; margin: 0 0 2rem; }
+    .portrait img { display: block; width: 8rem; height: auto; border-radius: 4px; background: #1f1f1d; }
+    @media (min-width: 64rem) {
+      main { position: relative; }
+      .portrait {
+        position: absolute;
+        top: calc(clamp(4rem, 14vh, 9rem) + .3rem);
+        left: calc(clamp(1.75rem, 5vw, 4rem) + 48ch + 2.5rem);
+        margin: 0;
+      }
+      .portrait img { width: 9.5rem; }
+    }
+    address {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .25rem 1.35rem;
+      margin-top: 1.35rem;
+      font-size: 1.12rem;
+      font-style: normal;
+    }
+    address a { padding-block: .45rem; overflow-wrap: anywhere; min-width: 0; }
+    @media (max-width: 34rem) {
+      main { padding: 3rem 1.25rem 2rem; font-size: 1.22rem; line-height: 1.55; }
+    }
+    a { color: inherit; }
+    address a { color: #b6b5af; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+    address a:hover { color: #eeede7; }
+    .caret { display: block; position: relative; width: .55em; height: 1em; margin-top: .24em; }
+    p + p { margin-top: 1em; }
+    .typing .caret { display: inline-block; margin: 0; vertical-align: -.12em; }
+    .typing .caret::before { animation: none; }
+    p a:not(.caret) { text-decoration-thickness: 1px; text-underline-offset: .14em; }
+    .caret::before { content: ""; position: absolute; top: .03em; left: 0; width: 2px; height: .96em; background: currentColor; animation: blink 1.25s step-end infinite; }
+    .caret::after { content: ""; position: absolute; inset: -.1em -.5em; }
+    .caret:hover::before, .caret:focus-visible::before { animation: none; }
+    @keyframes blink { 60% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { html:not(.preview-motion) .caret::before { animation: none; } }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    a:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+    ::selection { background: #d2d1cb; color: #151514; }
+  </style>
+</head>
+<body>
+  <main>
+    <picture class="portrait">
+      <source type="image/webp" srcset="me-320.webp 320w, me-480.webp 480w" sizes="(min-width: 64rem) 9.5rem, 8rem">
+      <img src="me-320.jpg" srcset="me-320.jpg 320w, me-480.jpg 480w" sizes="(min-width: 64rem) 9.5rem, 8rem" width="320" height="400" alt="Me, with a sticker on my forehead.">
+    </picture>
+    <p><span id="bio">Hello there. I’m Panagiotis Polymeros. You can call me Otis, or Pete.</span><a class="caret" href="/typing" aria-label="Play the typing game"></a></p>
+    <p>I’m 22, a software engineer from Greece, and in my fourth year studying computer engineering at the University of Patras. A basic introduction shall do, although I can already see this getting out of hand.</p>
+    <p>Growing up, I had a sweet tooth. I loved snacking, often ate more than I meant to, and gained quite a bit of weight. My blood work was bad too. What I remember best is my parents’ faces when the results came in. I knew how to Google things, but I didn’t really know what I was supposed to eat. Downloading an app seemed simpler. A few little boxes to fill in, a few details about me, and maybe I’d know where to start. Let’s gloss over the bit where I was a kid trying to register for an app meant for people over 16.</p>
+    <p>Then came the subscription. Imagine your sixteen- or seventeen-year-old coming up to you to ask for money to unlock all the features of a health app. Yeah. My parents had pretty much the reaction you’d expect. The information was out there. Finding the bit that applied to me was the hard part, and having to pay to find out whether it would even help got on my nerves. It still does.</p>
+    <p>That’s why I’m building <a href="https://www.orizo.app/">Orizo</a>, a social network for people who train. I get to spend my time on technology and fitness, two things I’d happily be doing anyway. I’d like somebody who’s where I was back then to have an easier time figuring out what to do next.</p>
+    <p>Right, here goes. I started coding at 11. Calling myself a programmer at that point would be a stretch. I was mostly messing around with templates. Then I got to have some fun with Discord bots and websites. Was any of it good? Sure. Was it entertaining? Most definitely. Did I know what I was getting myself into? No. Quite frankly, I still don’t.</p>
+    <p>I’ve worked remotely for a few companies, mostly freelance. Some were in the betting business. A few others come with an NDA, which is a bit of a bummer when you’re trying to write an introduction.</p>
+    <p>I’m still figuring out how to fit coursework around personal projects. Judging by where roughly 99% of my time goes, the projects are winning. I never joined a student team or went to one of those events. Maybe I missed the thing that would’ve landed me a job in big tech. Time will tell, lol.</p>
+    <p>These days I get to use the kinds of software agents I dreamed about when I was ten. Even this thing you’re reading had an LLM edit it. I left a blank in the draft and asked the model to introduce itself. Apparently it’s GPT-6.2 Astra.</p>
+    <p>I love physics and computers. Now that I think about it, I should’ve gone into physics. It might not even be too late for that. I play guitar and read books, a few of which will probably turn up on the blog I reckon I’ll get around to making here. I’ve already stopped typing this about five times to go and do something else. Probably more.</p>
+    <p>So many things to learn, so little time, and sometimes so little motivation. I hear people talk about “locking in” and becoming the best version of themselves. I like lifting weights. I love an extra BJJ session to relax, and most of all I quite enjoy zoning out. I game a lot less than I did when I was younger. These days I’ll put some music on and think, “Ahhh.” That is quite literally what I’m thinking. If there’s a second thought going through my head at that point, it hasn’t made itself known.</p>
+    <p>Right, I’ll end this here. Quite a long basic introduction, hah. Oh yeah, my skills. I can <a class="game-link" href="/typing">type at the speed of light</a>. Backspace, unfortunately, travels at its own pace. And I speak English fluently enough to make life unbearable for anyone who doesn’t fancy a proper English accent. That’s it.</p>
+    <footer>
+      <address>
+        <a href="mailto:contact@ohpanagiotis.com">contact@ohpanagiotis.com</a>
+        <a href="https://www.linkedin.com/in/panagiotispolymeros" rel="me">LinkedIn</a>
+        <a href="https://github.com/Hypereides" rel="me">GitHub</a>
+      </address>
+    </footer>
+  </main>
+  <script>
+    const bio = document.querySelector('#bio');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const previewMotion = new URLSearchParams(location.search).get('motion') === 'on';
+    if (previewMotion) document.documentElement.classList.add('preview-motion');
+    if (previewMotion || !motion.matches) {
+      const visual = document.createElement('span');
+      visual.setAttribute('aria-hidden', 'true');
+      bio.after(visual);
+      bio.classList.add('sr');
+      bio.parentElement.classList.add('typing');
+      const letters = Array.from(bio.textContent);
+      let position = 0;
+      let timer;
+      function finish() {
+        clearTimeout(timer);
+        visual.remove();
+        bio.classList.remove('sr');
+        bio.parentElement.classList.remove('typing');
+        motion.removeEventListener('change', finish);
+      }
+      function type() {
+        if (position === letters.length) return finish();
+        const letter = letters[position++];
+        visual.append(letter);
+        timer = setTimeout(type, letter === ',' ? 210 : 32);
+      }
+      if (!previewMotion) motion.addEventListener('change', finish);
+      type();
+    }
+  </script>
+</body>
+</html>

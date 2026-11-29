@@ -1,0 +1,8 @@
+# upload bundle for Cloudflare Pages, rebuilt from dist/ before each deploy
+*.zip
+
+# early design experiments, kept out of the repo
+mockups.html
+
+__pycache__/
+.DS_Store
