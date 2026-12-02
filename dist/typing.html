@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xvo9TMVdE+jHCkQtymwGO2vkdJyOxYh3W0jESFv7uts='; style-src 'sha256-EtSkNmyUc3goA09i6tktd8gJGbGWks4/KP1bjnPXlL8=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uQ1sV4R/ifNDpgzizI+9wj4i/XC0+Jg/yPaihvzb4vs='; style-src 'sha256-TRsXTC5/DwrykQMa7YPE3ePcUASI2HOPdiFSx/5j+gY=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151514">
-  <meta name="description" content="A punctuation-free typing test with 15- and 30-second rounds.">
+  <meta name="description" content="A typing test with timed or word-count rounds and optional punctuation and numbers.">
   <title>Typing test · Panagiotis Polymeros</title>
   <link rel="canonical" href="https://ohpanagiotis.com/typing">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Panagiotis Polymeros">
   <meta property="og:url" content="https://ohpanagiotis.com/typing">
   <meta property="og:title" content="How fast can you type?">
-  <meta property="og:description" content="15- and 30-second rounds. No punctuation, no excuses.">
+  <meta property="og:description" content="15 seconds to 2 minutes, or 10 to 100 words. No excuses.">
   <meta property="og:image" content="https://ohpanagiotis.com/og-typing.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -103,8 +103,15 @@
     .hourglass .sand { fill: #aca38d; }
     .hourglass .stream { opacity: 0; }
     [data-state="running"] .hourglass .stream { opacity: .65; }
+    @media (max-width: 760px) {
+      .hourglass { position: static; flex: none; transform: none; }
+    }
     @media (max-width: 380px) {
-      .hourglass { width: 24px; height: 33px; inset-inline-start: 42%; }
+      .control-bar { gap: 10px; }
+      .hourglass { width: 24px; height: 33px; }
+    }
+    @media (max-width: 350px) {
+      .hourglass { display: none; }
     }
     .timer-value { color: var(--accent); font: 650 1.43rem/1 var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -.06em; }
     .timer-label { color: var(--muted); font-size: .72rem; font-weight: 650; letter-spacing: .1em; text-transform: uppercase; }
@@ -129,6 +136,25 @@
     }
     .mode:hover { color: var(--text); }
     .mode[aria-pressed='true'] { border-color: var(--accent); background: var(--accent); color: var(--background); }
+    .settings { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .toggles { display: flex; gap: 8px; }
+    .toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--well);
+      color: var(--muted);
+      font: 650 .83rem/1 var(--mono);
+      white-space: nowrap;
+    }
+    .toggle::before { content: ''; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 50%; }
+    .toggle:hover { color: var(--text); }
+    .toggle[aria-pressed='true'] { border-color: var(--line-strong); color: var(--text); }
+    .toggle[aria-pressed='true']::before { border-color: var(--accent); background: var(--accent); }
     .time-track { height: 2px; background: var(--line); }
     .time-fill { width: 100%; height: 100%; background: var(--accent); transform-origin: left; }
     .arena {
@@ -218,6 +244,7 @@
     .results { width: 100%; outline: none; }
     .results:focus-visible { outline: none; }
     .results h2 { margin: 0 0 21px; color: var(--text-soft); font-size: .94rem; font-weight: 650; }
+    .result-meta { color: var(--muted); font-weight: 400; }
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0; }
     .metric + .metric { padding-left: clamp(13px, 4vw, 42px); border-left: 1px solid var(--line); }
     .metric dt { margin-bottom: 8px; color: var(--muted); font-size: .85rem; }
@@ -256,6 +283,11 @@
       .timer { gap: 8px; }
       .timer-label { display: none; }
       .mode { min-width: 53px; padding-inline: 8px; }
+      .lengths .mode, .settings .mode { min-width: 44px; }
+      .unit { display: none; }
+      .settings { gap: 8px; }
+      .toggles { gap: 6px; }
+      .toggle { gap: 6px; padding-inline: 8px; }
       .arena { min-height: 168px; padding: 19px 16px; }
       .card-footer { min-height: 57px; }
       .metric dt { font-size: .77rem; }
@@ -266,11 +298,21 @@
 <body>
   <div class="shell">
     <main>
+      <div class="settings" role="group" aria-label="Test settings">
+        <div class="modes" role="group" aria-label="Test type">
+          <button class="mode" type="button" data-type="time" aria-pressed="true">time</button>
+          <button class="mode" type="button" data-type="words" aria-pressed="false">words</button>
+        </div>
+        <div class="toggles">
+          <button class="toggle" type="button" data-option="punctuation" aria-pressed="false">punctuation</button>
+          <button class="toggle" type="button" data-option="numbers" aria-pressed="false">numbers</button>
+        </div>
+      </div>
       <section class="test-card" id="test" aria-label="Timed typing test" data-state="ready">
         <div class="control-bar">
-          <div class="timer" role="timer" aria-label="Time left">
+          <div class="timer" id="timer-box" role="timer" aria-label="Time left">
             <span class="timer-value" id="timer">0:15</span>
-            <span class="timer-label" aria-hidden="true">Time left</span>
+            <span class="timer-label" id="timer-label" aria-hidden="true">Time left</span>
           </div>
           <svg class="hourglass" viewBox="0 0 16 22" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
             <path fill="currentColor" d="M1 0h14v2H1z M1 20h14v2H1z M2 2h1v4h1v1h1v1h1v1h1v1h1v2H7v1H6v1H5v1H4v1H3v4H2v-5h1v-1h1v-1h1v-1h1v-2H5V9H4V8H3V7H2z"/>
@@ -283,9 +325,11 @@
               <path id="lower-sand" class="sand" d="M4 0h2v1h1v1h1v1h1v1h1v2H0V4h1V3h1V2h1V1h1z"/>
             </svg>
           </svg>
-          <div class="modes" role="group" aria-label="Test duration">
-            <button class="mode" type="button" data-seconds="15" aria-label="15 seconds" aria-pressed="true">15 s</button>
-            <button class="mode" type="button" data-seconds="30" aria-label="30 seconds" aria-pressed="false">30 s</button>
+          <div class="modes lengths" id="lengths" role="group" aria-label="Test duration">
+            <button class="mode" type="button" data-value="15" aria-label="15 seconds" aria-pressed="true">15<span class="unit"> s</span></button>
+            <button class="mode" type="button" data-value="30" aria-label="30 seconds" aria-pressed="false">30<span class="unit"> s</span></button>
+            <button class="mode" type="button" data-value="60" aria-label="60 seconds" aria-pressed="false">60<span class="unit"> s</span></button>
+            <button class="mode" type="button" data-value="120" aria-label="120 seconds" aria-pressed="false">120<span class="unit"> s</span></button>
           </div>
         </div>
         <div class="time-track" aria-hidden="true"><div class="time-fill" id="time-fill"></div></div>
@@ -297,7 +341,7 @@
             <textarea class="capture" id="capture" rows="1" aria-label="Type the displayed words" aria-describedby="current-word" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="text"></textarea>
           </div>
           <div class="results" id="results" role="region" aria-labelledby="result-title" tabindex="-1" hidden>
-            <h2 id="result-title">Test complete</h2>
+            <h2 id="result-title">Test complete<span class="result-meta" id="result-meta"></span></h2>
             <dl class="metrics">
               <div class="metric"><dt>WPM</dt><dd id="wpm">0</dd></div>
               <div class="metric"><dt>Accuracy</dt><dd id="accuracy">0%</dd></div>
@@ -347,27 +391,35 @@
       very walk want was water way we well went were what when where which while who why will with word work world
       would write year you young your
     `.trim().split(/\s+/);
+    const lengths = { time: [15, 30, 60, 120], words: [10, 25, 50, 100] };
+    const options = ['punctuation', 'numbers'];
 
     const test = document.querySelector('#test');
+    const timerBox = document.querySelector('#timer-box');
     const timer = document.querySelector('#timer');
+    const timerLabel = document.querySelector('#timer-label');
     const upperSand = document.querySelector('#upper-sand');
     const lowerSand = document.querySelector('#lower-sand');
     const timeFill = document.querySelector('#time-fill');
     const typingArea = document.querySelector('#typing-area');
-    const wordWindow = document.querySelector('#words-window');
     const wordList = document.querySelector('#words');
     const currentWordLabel = document.querySelector('#current-word');
     const typingFeedback = document.querySelector('#typing-feedback');
     const capture = document.querySelector('#capture');
     const results = document.querySelector('#results');
-    const modes = [...document.querySelectorAll('.mode')];
+    const resultMeta = document.querySelector('#result-meta');
+    const typeButtons = [...document.querySelectorAll('[data-type]')];
+    const lengthGroup = document.querySelector('#lengths');
+    const lengthButtons = [...lengthGroup.querySelectorAll('.mode')];
+    const toggles = [...document.querySelectorAll('[data-option]')];
     const restart = document.querySelector('#restart');
     const capsHint = document.querySelector('#caps-hint');
     const best = document.querySelector('#best');
     const finePointer = matchMedia('(pointer: fine)');
     // Keep a character in the input so virtual keyboards can always send Backspace.
     const inputAnchor = '\u200b';
-    let duration = 15;
+    const settings = { type: 'time', time: 15, words: 25, punctuation: false, numbers: false };
+    let startedAt = null;
     let deadline = null;
     let frame = null;
     let words = [];
@@ -376,20 +428,60 @@
     let viewStart = 0;
     let keys = 0;
     let correctKeys = 0;
-    let secondsShown;
+    let sentenceLength = 0;
+    let labelShown;
+
+    // Settings are remembered only in this browser. Storage can be blocked, so it is optional.
+    try {
+      const saved = JSON.parse(localStorage.getItem('typing-settings'));
+      if (lengths[saved?.type]) settings.type = saved.type;
+      for (const type in lengths) if (lengths[type].includes(saved?.[type])) settings[type] = saved[type];
+      for (const option of options) settings[option] = saved?.[option] === true;
+    } catch {}
+
+    function randomWord() {
+      return wordBank[Math.floor(Math.random() * wordBank.length)];
+    }
+
+    function randomNumber() {
+      const digits = 1 + Math.floor(Math.random() * 4);
+      return String(Math.floor(10 ** (digits - 1) * (1 + Math.random() * 9)));
+    }
+
+    // Build loose sentences: a capital to start, a full stop, question or exclamation mark to end,
+    // and the odd comma, quote, bracket, colon or semicolon in between.
+    function punctuate(word) {
+      if (sentenceLength++ === 0) word = word[0].toUpperCase() + word.slice(1);
+      if (sentenceLength > 3 && Math.random() < sentenceLength / 40) {
+        sentenceLength = 0;
+        const ending = Math.random();
+        return word + (ending < .75 ? '.' : ending < .9 ? '?' : '!');
+      }
+      const mark = Math.random();
+      if (mark < .1) return `${word},`;
+      if (mark < .13) return `"${word}"`;
+      if (mark < .15) return `(${word})`;
+      if (mark < .165) return `${word};`;
+      if (mark < .18) return `${word}:`;
+      return word;
+    }
 
     function addWords(count) {
       while (count-- > 0) {
-        const previous = words.at(-1);
-        let next = wordBank[Math.floor(Math.random() * wordBank.length)];
-        while (next === previous) next = wordBank[Math.floor(Math.random() * wordBank.length)];
-        words.push(next);
+        const previous = words.at(-1)?.replace(/[^a-z0-9]/gi, '').toLowerCase();
+        let next = settings.numbers && Math.random() < .12 ? randomNumber() : randomWord();
+        while (next === previous) next = randomWord();
+        words.push(settings.punctuation ? punctuate(next) : next);
       }
     }
 
+    function topUpWords() {
+      if (settings.type === 'time' && words.length - active < 30) addWords(40);
+    }
+
     function drawWords() {
-      if (words.length - active < 30) addWords(40);
-      const renderLimit = 38;
+      topUpWords();
+      const renderLimit = 60;
       if (active >= viewStart + renderLimit) viewStart = active - Math.floor(renderLimit / 2);
       const fragment = document.createDocumentFragment();
       let feedback = '';
@@ -431,8 +523,9 @@
       }
       wordList.replaceChildren(fragment);
 
+      // Keep a full line of words ahead: once the active word reaches the third line, drop the first.
       const activeElement = wordList.children[active - viewStart];
-      if (activeElement.offsetTop - wordList.firstElementChild.offsetTop >= wordWindow.clientHeight - activeElement.offsetHeight / 2) {
+      if (activeElement.offsetTop - wordList.firstElementChild.offsetTop >= activeElement.offsetHeight * 1.5) {
         const row = [...wordList.children].findIndex(word => word.offsetTop > wordList.firstElementChild.offsetTop);
         if (row > 0) {
           viewStart += row;
@@ -443,18 +536,51 @@
       const label = `Current word: ${words[active]}`;
       if (currentWordLabel.textContent !== label) currentWordLabel.textContent = label;
       if (typingFeedback.textContent !== feedback) typingFeedback.textContent = feedback;
+      if (settings.type === 'words') showWordsLeft();
+    }
+
+    function showProgress(label, remaining, smoothRemaining = remaining) {
+      if (label !== labelShown) {
+        upperSand.style.clipPath = `inset(${100 - remaining * 100}% 0 0)`;
+        lowerSand.style.clipPath = `inset(${remaining * 100}% 0 0)`;
+        timer.textContent = label;
+        labelShown = label;
+      }
+      timeFill.style.transform = `scaleX(${smoothRemaining})`;
     }
 
     function showTime(milliseconds) {
       const seconds = Math.ceil(milliseconds / 1000);
-      if (seconds !== secondsShown) {
-        const remainingPercent = seconds / duration * 100;
-        upperSand.style.clipPath = `inset(${100 - remainingPercent}% 0 0)`;
-        lowerSand.style.clipPath = `inset(${remainingPercent}% 0 0)`;
-        timer.textContent = `0:${String(seconds).padStart(2, '0')}`;
-        secondsShown = seconds;
+      const label = `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+      showProgress(label, seconds / settings.time, milliseconds / (settings.time * 1000));
+    }
+
+    function showWordsLeft() {
+      const left = settings.words - active;
+      showProgress(String(left), left / settings.words);
+    }
+
+    function describeTest() {
+      const extras = options.filter(option => settings[option]);
+      const length = settings.type === 'time' ? `${settings.time} s` : `${settings.words} words`;
+      return extras.length ? `${length} with ${extras.join(' and ')}` : length;
+    }
+
+    function syncControls() {
+      const isTime = settings.type === 'time';
+      for (const button of typeButtons) button.setAttribute('aria-pressed', button.dataset.type === settings.type);
+      for (const button of toggles) button.setAttribute('aria-pressed', settings[button.dataset.option]);
+      lengthGroup.setAttribute('aria-label', isTime ? 'Test duration' : 'Word count');
+      for (const [index, button] of lengthButtons.entries()) {
+        const value = lengths[settings.type][index];
+        button.dataset.value = value;
+        button.setAttribute('aria-label', isTime ? `${value} seconds` : `${value} words`);
+        button.setAttribute('aria-pressed', value === settings[settings.type]);
+        button.replaceChildren(String(value));
+        if (isTime) button.append(Object.assign(document.createElement('span'), { className: 'unit', textContent: ' s' }));
       }
-      timeFill.style.transform = `scaleX(${milliseconds / (duration * 1000)})`;
+      timerLabel.textContent = isTime ? 'Time left' : 'Words left';
+      timerBox.setAttribute('aria-label', timerLabel.textContent);
     }
 
     function clearCapture() {
@@ -465,6 +591,7 @@
     function resetTest({ focus = true } = {}) {
       cancelAnimationFrame(frame);
       frame = null;
+      startedAt = null;
       deadline = null;
       words = [];
       attempts = [];
@@ -472,14 +599,21 @@
       viewStart = 0;
       keys = 0;
       correctKeys = 0;
+      sentenceLength = 0;
+      labelShown = null;
       clearCapture();
       test.dataset.state = 'ready';
       results.hidden = true;
       best.hidden = true;
       best.textContent = '';
       typingArea.hidden = false;
-      for (const button of modes) button.setAttribute('aria-pressed', Number(button.dataset.seconds) === duration);
-      showTime(duration * 1000);
+      syncControls();
+      if (settings.type === 'time') {
+        showTime(settings.time * 1000);
+      } else {
+        addWords(settings.words);
+        if (settings.punctuation && !/[.?!]$/.test(words.at(-1))) words[words.length - 1] = words.at(-1).replace(/[,;:]$/, '') + '.';
+      }
       drawWords();
       if (focus) capture.focus({ preventScroll: true });
     }
@@ -488,7 +622,9 @@
       cancelAnimationFrame(frame);
       frame = null;
       test.dataset.state = 'complete';
-      showTime(0);
+      const seconds = settings.type === 'time' ? settings.time : (performance.now() - startedAt) / 1000;
+      if (settings.type === 'time') showTime(0);
+      else showProgress('0', 0);
       let correctCharacters = 0;
       let rawCharacters = 0;
       for (const [index, entry] of attempts.entries()) {
@@ -496,26 +632,29 @@
         rawCharacters += characters;
         if (entry === words[index]) correctCharacters += characters;
       }
-      const wpm = Math.round(correctCharacters * 12 / duration);
+      const wpm = Math.round(correctCharacters * 12 / seconds);
       document.querySelector('#wpm').textContent = wpm;
-      document.querySelector('#raw-wpm').textContent = Math.round(rawCharacters * 12 / duration);
+      document.querySelector('#raw-wpm').textContent = Math.round(rawCharacters * 12 / seconds);
       document.querySelector('#accuracy').textContent = `${Math.round(correctKeys * 100 / keys)}%`;
+      resultMeta.textContent = ` · ${describeTest()}${settings.type === 'words' ? ` in ${seconds.toFixed(1)} s` : ''}`;
       showBest(wpm);
       typingArea.hidden = true;
       results.hidden = false;
       results.focus({ preventScroll: true });
     }
 
-    // Personal best per duration, kept only in this browser. Storage can be blocked, so it is optional.
+    // Personal best per test setup, kept only in this browser. Storage can be blocked, so it is optional.
     function showBest(wpm) {
-      const key = `typing-best-${duration}`;
+      const length = settings.type === 'time' ? settings.time : `words-${settings.words}`;
+      const key = ['typing-best', length, ...options.filter(option => settings[option])].join('-');
+      const label = describeTest();
       let previous = null;
       try { previous = Number(localStorage.getItem(key)) || null; } catch {}
       if (wpm > 0 && (previous === null || wpm > previous)) {
         try { localStorage.setItem(key, String(wpm)); } catch {}
-        best.textContent = previous === null ? `First ${duration} s run on this device.` : `New best for ${duration} s, up from ${previous}.`;
+        best.textContent = previous === null ? `First run of ${label} on this device.` : `New best for ${label}, up from ${previous}.`;
       } else if (previous !== null) {
-        best.replaceChildren(`Your best for ${duration} s: `, Object.assign(document.createElement('strong'), { textContent: `${previous} WPM` }));
+        best.replaceChildren(`Your best for ${label}: `, Object.assign(document.createElement('strong'), { textContent: `${previous} WPM` }));
       }
       best.hidden = !best.textContent;
     }
@@ -546,21 +685,27 @@
       if (timeExpired()) return;
       const entry = attempts[active] ?? '';
       if (character === ' ' && !entry.length) return;
-      if (deadline === null) {
-        deadline = performance.now() + duration * 1000;
+      if (startedAt === null) {
+        startedAt = performance.now();
         test.dataset.state = 'running';
-        frame = requestAnimationFrame(tick);
+        if (settings.type === 'time') {
+          deadline = startedAt + settings.time * 1000;
+          frame = requestAnimationFrame(tick);
+        }
       }
       keys++;
       if (character === ' ') {
         if (entry === words[active]) correctKeys++;
         active++;
-        if (words.length - active < 30) addWords(40);
+        if (active === words.length) finishTest();
+        else topUpWords();
         return;
       }
       if (words[active][entry.length] === character) correctKeys++;
       const maxLength = Math.max(words[active].length, 12);
       if (entry.length < maxLength) attempts[active] = entry + character;
+      // A words test ends as soon as the last word is typed correctly, without waiting for a space.
+      if (settings.type === 'words' && active === words.length - 1 && attempts[active] === words[active]) finishTest();
     }
 
     function backspace(wholeWord = false) {
@@ -576,7 +721,8 @@
     }
 
     function insertText(value) {
-      for (const character of value) {
+      // Phone keyboards often turn straight quotes into curly ones.
+      for (const character of value.replace(/[‘’]/g, "'").replace(/[“”]/g, '"')) {
         if (/^[ -~]$/.test(character)) typeCharacter(character);
       }
       if (!timeExpired()) drawWords();
@@ -619,11 +765,20 @@
     capture.addEventListener('paste', event => event.preventDefault());
     typingArea.addEventListener('click', () => capture.focus({ preventScroll: true }));
 
-    for (const button of modes) {
-      button.addEventListener('click', event => {
-        duration = Number(button.dataset.seconds);
-        resetTest({ focus: event.detail > 0 && finePointer.matches });
-      });
+    function changeSettings(change, event) {
+      Object.assign(settings, change);
+      try { localStorage.setItem('typing-settings', JSON.stringify(settings)); } catch {}
+      resetTest({ focus: event.detail > 0 && finePointer.matches });
+    }
+
+    for (const button of typeButtons) {
+      button.addEventListener('click', event => changeSettings({ type: button.dataset.type }, event));
+    }
+    for (const button of lengthButtons) {
+      button.addEventListener('click', event => changeSettings({ [settings.type]: Number(button.dataset.value) }, event));
+    }
+    for (const button of toggles) {
+      button.addEventListener('click', event => changeSettings({ [button.dataset.option]: !settings[button.dataset.option] }, event));
     }
     restart.addEventListener('click', () => resetTest({ focus: finePointer.matches }));
 
@@ -635,7 +790,7 @@
         return;
       }
       if (event.target === capture || test.dataset.state === 'complete') return;
-      if (/^[a-zA-Z]$/.test(event.key)) {
+      if (/^[!-~]$/.test(event.key)) {
         event.preventDefault();
         capture.focus({ preventScroll: true });
         insertText(event.key);
